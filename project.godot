@@ -1,0 +1,8 @@
+config_version=5
+[application]
+config/name="Mossridge Terrain"
+run/main_scene="res://addons/mossridge/Valley.tscn"
+[editor_plugins]
+enabled=PackedStringArray("res://addons/mossridge/plugin.cfg")
+[rendering]
+renderer/rendering_method="gl_compatibility"

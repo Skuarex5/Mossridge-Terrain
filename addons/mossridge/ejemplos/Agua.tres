@@ -1,0 +1,16 @@
+[gd_resource type="PlaneMesh" format=3 uid="uid://c4laww5rq3qob"]
+
+[ext_resource type="Shader" uid="uid://d1lbjfwsp5a3h" path="res://addons/mossridge/ejemplos/Agua.gdshader" id="1"]
+
+[sub_resource type="ShaderMaterial" id="agua"]
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/cauce = Color(0.16, 0.38, 0.46, 1)
+shader_parameter/orilla = Color(0.39, 0.69, 0.64, 1)
+shader_parameter/espuma = Color(0.92, 0.95, 0.83, 1)
+shader_parameter/corriente = 0.75
+shader_parameter/direccion = Vector2(0.12, 1)
+
+[resource]
+material = SubResource("agua")
+size = Vector2(1, 1)

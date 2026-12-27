@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="corteza"]
+shading_mode = 0
+albedo_color = Color(0.37,0.24,0.17,1)
+
+[sub_resource type="StandardMaterial3D" id="hojas"]
+shading_mode = 0
+albedo_color = Color(0.17,0.39,0.31,1)
+
+[sub_resource type="StandardMaterial3D" id="puntas"]
+shading_mode = 0
+albedo_color = Color(0.36,0.54,0.32,1)
+
+[sub_resource type="CylinderMesh" id="tronco"]
+material = SubResource("corteza")
+top_radius = 0.12
+bottom_radius = 0.25
+height = 2.3
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="copa"]
+material = SubResource("hojas")
+top_radius = 0.0
+bottom_radius = 1.42
+height = 2.6
+radial_segments = 9
+
+[sub_resource type="CylinderShape3D" id="base"]
+radius = 0.21
+height = 2.3
+
+[node name="Pino" type="Node3D"]
+
+[node name="Tronco" type="MeshInstance3D" parent="."]
+position = Vector3(0,1.12,0)
+mesh = SubResource("tronco")
+
+[node name="Copa" type="MeshInstance3D" parent="."]
+position = Vector3(0,2.38,0)
+mesh = SubResource("copa")
+
+[node name="Punta" type="MeshInstance3D" parent="."]
+position = Vector3(0,3.54,0)
+scale = Vector3(0.73,0.92,0.73)
+mesh = SubResource("copa")
+material_override = SubResource("puntas")
+
+[node name="Solido" type="StaticBody3D" parent="."]
+
+[node name="Colision" type="CollisionShape3D" parent="Solido"]
+position = Vector3(0,1.15,0)
+shape = SubResource("base")

@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/mossridge/terreno.gd" id="1"]
+[ext_resource type="PackedScene" path="res://addons/mossridge/ejemplos/Pino.tscn" id="2"]
+[ext_resource type="Mesh" path="res://addons/mossridge/ejemplos/Roca.tres" id="3"]
+
+[node name="Valley" type="Node3D"]
+
+[node name="Riverbend" type="Node3D" parent="."]
+script = ExtResource("1")
+ejemplo = true
+biblioteca = Array[Dictionary]([{"modo":9,"nombre":"Pine","recurso":ExtResource("2"),"grupos":{}},{"modo":6,"nombre":"Boulder","recurso":ExtResource("3"),"grupos":{}}])
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(3, 12, 19)
+rotation = Vector3(-0.56, 0.15, 0)
+current = true
